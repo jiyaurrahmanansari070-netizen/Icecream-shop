@@ -1,0 +1,323 @@
+<!--
+Simple, single-file Ice Cream Shop Website
+Copy this entire content into a file named "index.html" and open in browser (or paste into mobile editor like Acode).
+Designed to be responsive, animated, stylish and ready-to-use.
+--><!doctype html>
+
+<html lang="hi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Jiyaur ice cream shod </title>  <!-- Google Fonts -->  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">  <style>
+    :root{
+      --bg1: #FFDEE9;
+      --bg2: #B5FFFC;
+      --accent: #FF6B6B;
+      --accent-2: #FFD166;
+      --glass: rgba(255,255,255,0.15);
+      --card-shadow: 0 8px 30px rgba(17,24,39,0.12);
+      --maxw: 1100px;
+    }
+
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family: 'Poppins', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+      background: linear-gradient(135deg,var(--bg1),var(--bg2));
+      color:#123;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      display:flex;justify-content:center;padding:40px 20px;
+    }
+
+    .container{
+      width:100%;max-width:var(--maxw);
+      background: linear-gradient(180deg, rgba(255,255,255,0.6), rgba(255,255,255,0.35));
+      border-radius:18px; padding:28px; box-shadow:var(--card-shadow);
+      backdrop-filter: blur(6px);
+    }
+
+    header{display:flex;align-items:center;justify-content:space-between;gap:16px}
+    .brand{display:flex;align-items:center;gap:12px}
+    .logo{
+      width:64px;height:64px;border-radius:14px;display:grid;place-items:center;
+      background:linear-gradient(135deg,var(--accent),#FF9A8B);
+      box-shadow: 0 6px 16px rgba(255,107,107,0.25);
+      transform: rotate(-6deg);
+    }
+    .logo svg{width:46px;height:46px;filter:drop-shadow(0 4px 8px rgba(0,0,0,0.12))}
+    h1{font-family:'Playfair Display', serif;margin:0;font-size:20px}
+    p.tag{margin:0;color:#333a; font-size:13px}
+
+    nav{display:flex;gap:14px;align-items:center}
+    nav a{color:#123;text-decoration:none;padding:8px 12px;border-radius:10px;font-weight:600}
+    nav a:hover{background:rgba(0,0,0,0.06)}
+
+    .hero{display:grid;grid-template-columns:1fr 420px;gap:28px;align-items:center;margin-top:20px}
+
+    .hero-left h2{font-size:34px;margin:0 0 6px}
+    .hero-left p{margin:0 0 14px;color:#123a}
+
+    .cta{display:flex;gap:12px}
+    .btn{background:var(--accent);color:white;padding:12px 18px;border-radius:12px;border:0;font-weight:700;cursor:pointer;box-shadow:0 8px 18px rgba(255,107,107,0.18)}
+    .btn.secondary{background:transparent;color:#123;border:2px solid rgba(0,0,0,0.06)}
+
+    /* Card with ice-cream visual */
+    .card{background:linear-gradient(180deg, rgba(255,255,255,0.85), rgba(255,255,255,0.6)); border-radius:18px;padding:18px;box-shadow:var(--card-shadow)}
+
+    .scoop{width:100%;height:260px;border-radius:12px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+    /* floating scoops */
+    .scoop .ice{position:absolute;animation:float 4s ease-in-out infinite}
+    .scoop .ice:nth-child(1){left:20%;top:30%;transform:translateX(-20%)}
+    .scoop .ice:nth-child(2){right:18%;top:22%;transform:translateX(10%);animation-delay:0.6s}
+    .scoop .ice:nth-child(3){left:50%;top:55%;transform:translateX(-50%);animation-delay:1.2s}
+
+    @keyframes float{0%{transform:translateY(0)}50%{transform:translateY(-12px)}100%{transform:translateY(0)}}
+
+    .flavor-list{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:20px}
+    .flavor{background:linear-gradient(180deg, rgba(255,255,255,0.9), rgba(255,255,255,0.8));padding:12px;border-radius:12px;display:flex;gap:12px;align-items:center;border:1px solid rgba(0,0,0,0.03)}
+    .flavor .dot{width:46px;height:46px;border-radius:10px;display:grid;place-items:center;font-weight:700}
+    .flavor h4{margin:0;font-size:16px}
+    .flavor p{margin:4px 0 0;color:#123a;font-size:13px}
+
+    /* Products grid */
+    .products{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:22px}
+    .product{background:linear-gradient(180deg, rgba(255,255,255,0.95), rgba(255,255,255,0.9));border-radius:14px;padding:14px;text-align:center;border:1px solid rgba(0,0,0,0.04);transition:transform .25s ease, box-shadow .25s ease}
+    .product:hover{transform:translateY(-8px);box-shadow:0 18px 40px rgba(17,24,39,0.08)}
+    .product img{width:120px;height:120px;object-fit:contain}
+    .price{font-weight:700;margin-top:8px}
+    .order-btn{margin-top:10px;padding:8px 12px;border-radius:10px;border:0;cursor:pointer}
+
+    /* Contact & form */
+    .contact{display:flex;gap:18px;align-items:center;margin-top:20px}
+    .contact form{flex:1;background:var(--glass);padding:14px;border-radius:12px}
+    .field{display:flex;flex-direction:column;margin-bottom:10px}
+    label{font-size:13px;margin-bottom:6px}
+    input,textarea{padding:10px;border-radius:8px;border:1px solid rgba(0,0,0,0.07);font-size:14px}
+    textarea{resize:vertical;min-height:90px}
+
+    footer{margin-top:20px;text-align:center;color:#1238}
+
+    /* Responsive */
+    @media (max-width:940px){
+      .hero{grid-template-columns:1fr;}
+      .products{grid-template-columns:repeat(2,1fr)}
+      .flavor-list{grid-template-columns:repeat(2,1fr)}
+    }
+    @media (max-width:620px){
+      nav{display:none}
+      .products{grid-template-columns:1fr}
+      .hero-left h2{font-size:26px}
+    }
+
+    /* small decorative animation */
+    .sprinkles{position:absolute;inset:0;pointer-events:none}
+    .sprinkles span{position:absolute;width:6px;height:18px;border-radius:3px;transform:rotate(20deg);opacity:0.9;animation:fall 6s linear infinite}
+    .sprinkles span:nth-child(1){left:8%;top:6%;background:#FFD166;animation-delay:0s}
+    .sprinkles span:nth-child(2){left:22%;top:10%;background:#FF6B6B;animation-delay:0.6s}
+    .sprinkles span:nth-child(3){left:40%;top:3%;background:#6BCB77;animation-delay:1.2s}
+    .sprinkles span:nth-child(4){left:64%;top:7%;background:#8ECAF3;animation-delay:1.8s}
+    .sprinkles span:nth-child(5){left:82%;top:4%;background:#C08EF5;animation-delay:2.4s}
+
+    @keyframes fall{0%{transform: translateY(-8px) rotate(10deg);opacity:0}40%{opacity:1}100%{transform: translateY(8px) rotate(30deg);opacity:0}}
+
+  </style></head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <div class="logo" aria-hidden>
+          <!-- simple ice-cream SVG -->
+          <svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" aria-hidden>
+            <defs></defs>
+            <g>
+              <path d="M32 6c5 0 9 4 9 9 0 3.9-2.5 7.2-6 8.5C34.8 24.7 33.5 26 32 28c-1.5-2-2.8-3.3-3-4.5-3.5-1.3-6-4.6-6-8.5 0-5 4-9 9-9z" fill="#fff" opacity="0.95"></path>
+              <path d="M20 36c3 5 6 10 6 10s3-5 6-10" fill="#FFD166"/>
+              <path d="M32 48c6 0 12 3 12 6v2H20v-2c0-3 6-6 12-6z" fill="#FF6B6B" opacity="0.95"/>
+            </g>
+          </svg>
+        </div>
+        <div>
+          <h1> jiyaur ice cream shop </h1>
+          <p class="tag">Taza, meetha aur pyar se bhara — ghar jaise taste</p>
+        </div>
+      </div><nav>
+    <a href="#flavors">Flavors</a>
+    <a href="#menu">Menu</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<main class="hero">
+  <div class="hero-left">
+    <h2>Best Ice Creams in Town — Har flavor me khushboo aur maza!</h2>
+    <p>Handmade scoops, seasonal flavors aur ghar jaisa swad. Order karo ya aake try karo — dono hi tasty hain 😋</p>
+    <div class="cta">
+      <button class="btn" id="orderNow">Order Now</button>
+      <button class="btn secondary" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Contact</button>
+    </div>
+
+    <div id="flavors" class="flavor-list">
+      <div class="flavor">
+        <div class="dot" style="background:linear-gradient(135deg,#FFD166,#FF9A8B)">,l</div>
+        <div>
+          <h4>Choco baar </h4>
+          <p>Fresh and chocolaty , creamy base</p>
+        </div>
+      </div>
+
+      <div class="flavor">
+        <div class="dot" style="background:linear-gradient(135deg,#8ED1FC,#6BCB77)">🍦</div>
+        <div>
+          <h4>Classic Vanilla</h4>
+          <p>Pure vanilla beans se bani</p>
+        </div>
+      </div>
+
+      <div class="flavor">
+        <div class="dot" style="background:linear-gradient(135deg,#C08EF5,#FF6B6B)">🍫</div>
+        <div>
+          <h4>Chocolate Crunch</h4>
+          <p>Rich chocolate aur crunch bits</p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <aside class="card">
+    <div class="scoop" aria-hidden>
+      <div class="ice" style="width:120px;height:120px;display:flex;align-items:center;justify-content:center;border-radius:50%;background:linear-gradient(135deg,#FFD166,#FF9A8B);box-shadow:0 8px 20px rgba(255,107,107,0.18)">
+        <div style="font-size:48px">🍓</div>
+      </div>
+      <div class="ice" style="width:90px;height:90px;border-radius:50%;background:linear-gradient(135deg,#8ED1FC,#6BCB77);box-shadow:0 8px 20px rgba(0,0,0,0.06)">
+        <div style="font-size:36px;display:grid;place-items:center;height:100%">🍦</div>
+      </div>
+      <div class="ice" style="width:70px;height:70px;border-radius:50%;background:linear-gradient(135deg,#C08EF5,#FF6B6B);box-shadow:0 8px 20px rgba(0,0,0,0.06)">
+        <div style="font-size:28px;display:grid;place-items:center;height:100%">🍫</div>
+      </div>
+
+      <div class="sprinkles" aria-hidden>
+        <span></span><span></span><span></span><span></span><span></span>
+      </div>
+    </div>
+
+    <div style="margin-top:10px">
+      <h3 style="margin:0">Special Combo</h3>
+      <p style="margin:6px 0 0;color:#123a">3 scoops + wafers + toppings</p>
+      <div style="display:flex;gap:10px;align-items:center;margin-top:10px">
+        <div style="font-size:18px;font-weight:700">₹199</div>
+        <button class="btn" onclick="document.getElementById('orderNow').click()">Order</button>
+      </div>
+    </div>
+  </aside>
+</main>
+
+<section id="menu" style="margin-top:24px">
+  <h2 style="margin:0 0 10px;font-family:'Playfair Display',serif">Our Menu</h2>
+  <div class="products">
+    <!-- product 1 -->
+    <div class="product">
+      <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240' viewBox='0 0 64 64'><text x='50%' y='55%' font-size='36' text-anchor='middle' dominant-baseline='middle'>🍓</text></svg>" alt="strawberry">
+      <h3 style="margin:8px 0 0">Strawberry Scoop</h3>
+      <div class="price">₹60</div>
+      <button class="order-btn btn" onclick="openOrder('Strawberry Scoop',60)">Order</button>
+    </div>
+
+    <!-- product 2 -->
+    <div class="product">
+      <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240' viewBox='0 0 64 64'><text x='50%' y='55%' font-size='36' text-anchor='middle' dominant-baseline='middle'>🍦</text></svg>" alt="vanilla">
+      <h3 style="margin:8px 0 0">Vanilla Scoop</h3>
+      <div class="price">₹50</div>
+      <button class="order-btn btn" onclick="openOrder('Vanilla Scoop',50)">Order</button>
+    </div>
+
+    <!-- product 3 -->
+    <div class="product">
+      <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240' viewBox='0 0 64 64'><text x='50%' y='55%' font-size='36' text-anchor='middle' dominant-baseline='middle'>🍫</text></svg>" alt="choco">
+      <h3 style="margin:8px 0 0">Chocolate Crunch</h3>
+      <div class="price">₹70</div>
+      <button class="order-btn btn" onclick="openOrder('Chocolate Crunch',70)">Order</button>
+    </div>
+
+  </div>
+</section>
+
+<section id="contact" style="margin-top:22px">
+  <h2 style="margin:0 0 10px;font-family:'Playfair Display',serif">Contact / Order</h2>
+  <div class="contact">
+    <div style="flex:1">
+      <p style="margin:0 0 8px;color:#123a">Humse seedha message karein ya niche form bharke order bhejein. (Ye demo form, backend nahi juda)</p>
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <div style="background:#fff;padding:10px;border-radius:10px;box-shadow:var(--card-shadow)">
+          <strong>Address</strong>
+          <div style="font-size:13px;color:#123a">Market Road, Aapke Gaon</div>
+        </div>
+        <div style="background:#fff;padding:10px;border-radius:10px;box-shadow:var(--card-shadow)">
+          <strong>Phone</strong>
+          <div style="font-size:13px;color:#123a">+91 98765 43210</div>
+        </div>
+      </div>
+    </div>
+
+    <form onsubmit="submitForm(event)">
+      <div class="field">
+        <label for="name">Naam</label>
+        <input id="name" name="name" required placeholder="Aapka naam">
+      </div>
+      <div class="field">
+        <label for="phone">Phone</label>
+        <input id="phone" name="phone" required placeholder="Mobile number">
+      </div>
+      <div class="field">
+        <label for="order">Order Details</label>
+        <textarea id="order" name="order" placeholder="Kya chahiye (example: 2 Strawberry scoops)"></textarea>
+      </div>
+      <div style="display:flex;gap:8px;align-items:center">
+        <button class="btn" type="submit">Send Order</button>
+        <button type="button" class="btn secondary" onclick="location.href='tel:+919876543210'">Call Now</button>
+      </div>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <small>© Delizia Ice Cream • All rights reserved</small>
+</footer>
+
+  </div>  <script>
+    // Small helper JS for interactions (works without backend)
+    function openOrder(name, price){
+      document.getElementById('order').value = name + ' - ₹' + price + '\nQuantity: 1';
+      document.getElementById('name').scrollIntoView({behavior:'smooth'});
+      document.getElementById('name').focus();
+    }
+
+    document.getElementById('orderNow').addEventListener('click', function(){
+      // prefill special combo
+      document.getElementById('order').value = 'Special Combo - 3 scoops + toppings (₹199)\nQuantity: 1';
+      document.getElementById('name').scrollIntoView({behavior:'smooth'});
+      document.getElementById('name').focus();
+    });
+
+    function submitForm(e){
+      e.preventDefault();
+      const name = document.getElementById('name').value.trim();
+      const phone = document.getElementById('phone').value.trim();
+      const order = document.getElementById('order').value.trim();
+      if(!name || !phone || !order){
+        alert('Sab fields bharein please');
+        return;
+      }
+      // In real site, here you'd send data to backend. For demo, we show a copy-ready message.
+      const message = `Order from ${name}%0APhone: ${phone}%0AOrder: ${order}`;
+      // Open WhatsApp (if mobile) or show message box
+      if(/Mobi|Android/i.test(navigator.userAgent)){
+        window.open('https://wa.me/91' + phone.replace(/\D/g,'') + '?text=' + message, '_blank');
+      } else {
+        alert('Thank you! Order ready to send:\n' + decodeURIComponent(message.replace(/%0A/g,'\n')) + '\n\n(If you are on phone it can open WhatsApp)');
+      }
+    }
+  </script></body>
+</html>
